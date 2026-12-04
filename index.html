@@ -1,14 +1,148 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>KenFilm — Marvel</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>KenFilm — фильмы Marvel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#101114;color:#eee;font:15px/1.5 system-ui,sans-serif;--surface:#191a1f;--muted:#a3a4ab;--line:#ffffff16;--accent:#f17d73;--text:#eee}body.light{background:#f4f2ee;color:#171719;--surface:#fff;--muted:#69696c;--line:#14141820;--accent:#b73c3a;--text:#171719}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.nav{max-width:1440px;margin:auto;padding:17px 5%;display:flex;align-items:center;gap:26px}.brand{font-size:27px;font-weight:850;letter-spacing:-1.6px;white-space:nowrap}.brand span{color:var(--accent)}.navlinks{display:flex;gap:23px;align-items:center;margin-left:auto}.navlinks a{color:var(--muted);transition:color .2s}.navlinks a:hover{color:var(--text)}.iconbtn{background:transparent;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;transition:background .2s,transform .25s}.iconbtn:hover{background:var(--line);transform:rotate(12deg)}.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.wrap{max-width:1440px;margin:auto;padding:0 5%}.intro{margin:26px 0 0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#11141e;isolation:isolate}.intro canvas{display:block;width:100%;height:auto}.intro .corner{position:absolute;top:18px;left:22px;font-size:10px;color:#ffffff75;letter-spacing:.2em;text-transform:uppercase}.intro .indicator{position:absolute;bottom:15px;right:22px;font-size:10px;color:#ffffff70;letter-spacing:.15em}.intro .indicator:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#fbad9a;margin-right:8px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin:40px 0 23px}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(35px,5vw,70px);letter-spacing:-.07em;font-weight:750;line-height:1;margin:8px 0 12px}.heading p{color:var(--muted);margin:0;font-size:14px}.primary{background:var(--text);color:var(--surface);border:0;border-radius:7px;padding:12px 19px;font-weight:650;white-space:nowrap;transition:transform .2s,opacity .2s}.primary:hover{transform:translateY(-2px);opacity:.85}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;flex:1;min-width:0}.tabs button{border:0;background:transparent;color:var(--muted);white-space:nowrap;padding:9px 13px;border-radius:5px;transition:background .2s,color .2s}.tabs button[aria-pressed=true]{background:var(--line);color:var(--text)}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:var(--surface)}.search svg{width:17px;stroke:currentColor;fill:none;opacity:.65}.search input{width:150px;min-width:0;background:none;border:0;outline:none!important}.sort{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:9px 12px;max-width:100%}.phase{padding:42px 0 16px}.sectionHead{display:flex;align-items:baseline;gap:13px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:17px}.sectionHead .num{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:.08em}.sectionHead h2{font-size:26px;letter-spacing:-.04em;margin:0}.sectionHead small{margin-left:auto;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 15px}.movie{min-width:0;display:block;background:none;border:0;text-align:left;padding:0;position:relative;animation:appear .45s both;animation-delay:calc(var(--i)*35ms)}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.poster{aspect-ratio:2/3;background:var(--surface);border-radius:8px;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 0 0 1px var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.poster .fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:13px;background:linear-gradient(145deg,#2c303e,#15161d);color:#e5e5e9;font-size:18px;font-weight:750;z-index:-1}.poster:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 65%,#0007);pointer-events:none}.movie:hover .poster{transform:translateY(-5px);box-shadow:0 16px 35px #0005}.movie:hover img{transform:scale(1.055)}.movie:active .poster{transform:scale(.97)}.seq{position:absolute;top:9px;left:9px;border-radius:4px;background:#101114bb;color:#fff;padding:3px 7px;font-size:11px;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px)}.movie h3{font-size:14px;line-height:1.35;font-weight:650;margin:12px 0 5px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}.empty{text-align:center;padding:60px 0;color:var(--muted)}footer{margin-top:42px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:12px}.footerline{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);max-width:min(620px,92vw);width:100%;padding:0;box-shadow:0 20px 100px #0008}dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}dialog[open]{animation:appear .25s both}.detail{display:grid;grid-template-columns:160px 1fr;gap:22px;padding:26px}.detail img{width:100%;border-radius:6px;aspect-ratio:2/3;object-fit:cover}.detail h2{font-size:26px;letter-spacing:-.05em;line-height:1.15;margin:9px 0}.detail p{color:var(--muted)}.detail .links{display:flex;gap:10px;flex-wrap:wrap}.detail .links a{border:1px solid var(--line);padding:9px 12px;border-radius:6px}.close{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:24px;color:var(--muted)}@media(max-width:1050px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{gap:12px}.navlinks a:first-child{display:none}.heading{align-items:flex-start;flex-direction:column}.intro .corner,.intro .indicator{font-size:8px;left:12px;top:10px}.intro .indicator{top:auto;bottom:8px;left:auto;right:12px}.tabs{width:100%;flex:auto}.search{flex:1}.search input{width:100%}.phase{padding-top:27px}}@media(max-width:440px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:12px}.navlinks a{font-size:12px}.sectionHead h2{font-size:22px}.detail{grid-template-columns:90px 1fr;padding:20px;gap:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#14171c;--panel:#1d2128;--text:#f4f4f5;--muted:#a3aab4;--line:#ffffff19;--accent:#d9e3f0;--shadow:#05070a80;--head:76px;--gutter:clamp(20px,4.2vw,80px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 'Golos Text',Arial,sans-serif}
+body.light{color-scheme:light;--bg:#f4f5f7;--panel:#e7eaf0;--text:#151920;--muted:#646b75;--line:#15192020;--accent:#283f5e;--shadow:#0b152424}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #84a8e1;outline-offset:4px}
+svg{display:block;width:22px;height:22px;flex-shrink:0}
+header{height:var(--head);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{height:100%;padding:0 var(--gutter);display:flex;align-items:center;gap:34px;max-width:1920px;margin:auto}
+.brand{width:178px;height:64px;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+.brand canvas{width:100%;height:auto;display:block}
+.nav{display:flex;align-items:center;gap:26px;height:100%}
+.nav a,.nav button{display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:0;padding:0;height:100%;font-size:14px;color:var(--muted);position:relative;transition:color .18s}
+.nav a:hover,.nav button:hover,.nav .active{color:var(--text)}
+.nav .active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
+.nav svg{width:19px;height:19px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;background:transparent;border:0;border-radius:8px;transition:background .2s,transform .2s}
+.iconbtn:hover{background:var(--line)}
+.iconbtn:active{transform:scale(.88)}
+#theme svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+body.light #theme svg{transform:rotate(180deg)}
+.hero{position:relative;min-height:clamp(340px,31vw,550px);overflow:hidden;isolation:isolate;color:#fff;display:flex;align-items:flex-end;background:#18202a}
+.hero-photo{position:absolute;inset:0;z-index:-3;background-image:url('https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg');background-size:cover;background-position:center 40%;animation:heroIn 1.15s cubic-bezier(.2,.8,.2,1) both}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,14,20,.96) 0%,rgba(10,14,20,.73) 26%,rgba(10,14,20,.16) 72%,rgba(10,14,20,.03)),linear-gradient(0deg,#101318a8,transparent 35%)}
+@keyframes heroIn{from{transform:scale(1.055);opacity:.4}to{transform:scale(1);opacity:1}}
+.hero-content{max-width:1920px;width:100%;margin:0 auto;padding:40px var(--gutter) 42px;animation:heroText .65s .12s both}
+@keyframes heroText{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.hero h1{font-family:'Unbounded','Golos Text',Arial,sans-serif;font-size:clamp(29px,4vw,63px);line-height:1.13;letter-spacing:-.04em;font-weight:700;max-width:800px;margin:12px 0 15px;text-wrap:balance}
+.hero-meta{display:flex;align-items:center;gap:13px;font-size:13px;color:#d9dce1}
+.hero-meta span+span{border-left:1px solid #ffffff45;padding-left:13px}
+.hero p{font-size:16px;line-height:1.65;color:#e0e1e6;max-width:480px;margin:0 0 23px;text-wrap:pretty}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;font-weight:600;background:#eff2f5;color:#18202a;border:0;border-radius:7px;transition:background .18s,transform .2s}
+.action:hover{background:#cbd8e8;transform:translateY(-2px)}
+.action:active{transform:scale(.96)}
+.action.secondary{color:#fff;background:#ffffff20;border:1px solid #ffffff3b;backdrop-filter:blur(8px)}
+.action.secondary:hover{background:#ffffff35}
+.hero .action svg{width:20px;height:20px}
+.catalogue{max-width:1920px;margin:auto;padding:0 var(--gutter) 45px}
+.catalogue-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:29px 0 14px}
+.catalogue-top h2{font-size:27px;font-weight:700;letter-spacing:-.035em;margin:0}
+.count{color:var(--muted);font-size:13px;margin-left:10px;font-weight:400}
+.filters{display:flex;align-items:center;gap:9px}
+.search{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--muted)}
+.search:focus-within{border-color:var(--accent);color:var(--text)}
+.search svg{width:19px;height:19px}
+.search input{background:none;border:0;outline:none!important;width:clamp(90px,13vw,230px);color:var(--text)}
+.sortwrap{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.sortwrap svg{width:18px;height:18px}
+.sortwrap select{border:0;background:var(--panel);font-size:13px;max-width:180px;color:var(--text);cursor:pointer}
+.phasebar{display:flex;gap:4px;position:sticky;top:var(--head);z-index:12;background:var(--bg);overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding:4px 0}
+.phasebar button{display:flex;gap:8px;align-items:center;flex-shrink:0;padding:11px 15px;border:0;background:none;color:var(--muted);position:relative;white-space:nowrap}
+.phasebar button:after{content:'';position:absolute;bottom:-4px;left:12px;right:12px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .23s}
+.phasebar button[aria-pressed=true]{color:var(--text);font-weight:600}
+.phasebar button[aria-pressed=true]:after{transform:scaleX(1)}
+.phasebar button:hover{color:var(--text)}
+.phasebar svg{width:18px;height:18px}
+.phase{margin-top:30px}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:12px}
+.sectionHead h2{margin:0;font-size:23px;font-weight:650;letter-spacing:-.025em}
+.sectionHead .small{color:var(--muted);font-size:13px;margin-left:10px;font-weight:400}
+.rowtools{display:flex;gap:5px}
+.rowtools button{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:transparent;transition:background .18s}
+.rowtools button:hover{background:var(--panel)}
+.rowtools button:disabled{opacity:.3;cursor:default}
+.rowtools button:first-child svg{transform:rotate(180deg)}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5 * 18px)/6);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px 1px 14px;scroll-padding:1px}
+.grid::-webkit-scrollbar,.phasebar::-webkit-scrollbar{display:none}
+.grid.expanded{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+.movie{position:relative;min-width:0;scroll-snap-align:start}
+.poster{position:relative;aspect-ratio:2/3;background:var(--panel);border-radius:7px;overflow:hidden;isolation:isolate;display:block;width:100%;border:0;padding:0;text-align:left;color:#fff;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.poster .fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:15px;background:#283140;font-size:17px;font-weight:700}
+.poster:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#080a0e99,transparent 35%);pointer-events:none}
+.poster:hover{transform:translateY(-3px);box-shadow:0 8px 22px var(--shadow)}
+.poster:hover img{transform:scale(1.055)}
+.poster:active{transform:scale(.975)}
+.seq{position:absolute;z-index:2;bottom:8px;left:9px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.openmark{position:absolute;z-index:2;bottom:8px;right:8px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#111720b8;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;backdrop-filter:blur(6px)}
+.poster:hover .openmark,.poster:focus-visible .openmark{opacity:1;transform:translateX(0)}
+.openmark svg{width:18px;height:18px}
+.save{position:absolute;right:8px;top:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;background:#10141bc9;color:#fff;border:0;border-radius:6px;backdrop-filter:blur(5px);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s,background .2s}
+.movie:hover .save,.save:focus-visible,.save[aria-pressed=true]{opacity:1;transform:translateY(0)}
+.save[aria-pressed=true]{background:#e8edf5;color:#1b2430}
+.save:active{transform:scale(.86)}
+.save svg{width:18px;height:18px}
+.movietitle{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:10px;min-height:20px;overflow-wrap:anywhere;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.movietitle:hover{color:var(--accent)}
+.meta{font-size:13px;color:var(--muted);margin-top:4px}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.empty svg{width:38px;height:38px;margin:0 auto 15px}
+footer{padding-top:23px;margin-top:30px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:22px;color:var(--muted);font-size:12px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;width:min(760px,94vw);max-height:90vh;padding:0;box-shadow:0 24px 80px #0007}
+dialog::backdrop{background:#080b10b9;backdrop-filter:blur(7px)}
+dialog[open]{animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.detail{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:30px}
+.detail .poster{cursor:default}
+.detail h2{font-size:29px;line-height:1.2;font-weight:700;letter-spacing:-.03em;margin:12px 0}
+.detail p{color:var(--muted);line-height:1.65;margin:15px 0}
+.detail .actions{margin-top:22px}
+.detail .action{font-size:14px;background:var(--text);color:var(--bg)}
+.detail .action.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.close{position:absolute;right:8px;top:8px;z-index:5}
+#toast{position:fixed;bottom:24px;right:var(--gutter);z-index:40;display:flex;gap:9px;align-items:center;background:var(--text);color:var(--bg);padding:12px 17px;border-radius:8px;box-shadow:0 8px 26px var(--shadow);transform:translateY(14px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+#toast.show{transform:translateY(0);opacity:1}
+@media(min-width:1600px){.grid{grid-auto-columns:calc((100% - 6 * 18px)/7)}.grid.expanded{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:1000px){.grid{grid-auto-columns:calc((100% - 4 * 14px)/5);gap:14px}.grid.expanded{grid-template-columns:repeat(5,minmax(0,1fr))}.top{gap:20px}.nav{gap:16px}.brand{width:145px}}
+@media(max-width:740px){:root{--head:62px}.top{gap:12px}.brand{width:120px;height:50px}.nav{gap:11px}.nav a span,.nav button span{display:none}.nav a,.nav button{padding:0 4px}.tools{gap:0}.iconbtn{width:34px;height:34px}.hero{min-height:400px}.hero-photo{background-position:66% 20%}.hero:before{background:linear-gradient(0deg,#10141cf5 6%,#10141c76 45%,transparent 100%)}.hero-content{padding-bottom:26px}.hero p{font-size:14px}.catalogue-top{align-items:flex-start;flex-direction:column;gap:10px}.filters{width:100%}.search{flex:1}.search input{width:100%}.sortwrap select{max-width:130px}.grid{grid-auto-columns:calc((100% - 2 * 12px)/3.3);gap:12px}.grid.expanded{grid-template-columns:repeat(3,minmax(0,1fr))}.save{opacity:1;transform:none}.detail{grid-template-columns:125px 1fr;padding:20px;gap:16px}.detail h2{font-size:22px}.movietitle{font-size:13px}footer{flex-direction:column}}
+@media(max-width:400px){.grid{grid-auto-columns:44%}.grid.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr}.detail>.poster{max-width:130px}.hero h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
-<body><header><nav class="nav"><a href="./" class="brand">Ken<span>Film</span></a><div class="navlinks"><a href="#catalog">Каталог</a><a href="./player.html">Тест плеера</a><button class="iconbtn" id="theme" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg></button></div></nav></header>
-<main class="wrap"><div class="intro"><canvas id="hv" width="1000" height="360" role="img" aria-label="KenFilm — your cinema — THE UNIVERSE — ASSEMBLE"></canvas><div class="corner">KenFilm / Opening sequence</div><div class="indicator">01 — 04</div></div>
-<div class="heading" id="catalog"><div><div class="eyebrow">Marvel Cinematic Universe</div><h1>Вселенная<br>Мстителей.</h1><p>Коллекция фильмов по фазам. История — от начала до новой главы.</p></div><a class="primary" href="#phase-1" id="begin">Начать с первой фазы ↘</a></div>
-<div class="toolbar"><div class="tabs" id="tabs"></div><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke-width="1.8"/><path d="m16 16 4 4" stroke-width="1.8" stroke-linecap="round"/></svg><input id="query" placeholder="Найти фильм" aria-label="Найти фильм"></label><select class="sort" id="sort" aria-label="Порядок фильмов"><option value="story">По событиям внутри фазы</option><option value="release">По дате выхода</option></select></div>
-<div id="list"></div><footer><div class="footerline"><span>KenFilm • v0.5 / Каталог и дизайн</span><span>Изображения: <a href="https://www.themoviedb.org/">The Movie Database (TMDB)</a>. Не связано с Marvel Studios.</span></div><p>This product uses the TMDB image service but is not endorsed or certified by TMDB. Каталог не является лицензией на показ фильмов.</p><a href="./diagnostics.html">Диагностика источников</a></footer></main>
-<dialog id="modal"><button class="close" id="close" aria-label="Закрыть">×</button><div class="detail" id="detail"></div></dialog>
+<body>
+<header><div class="top">
+<a class="brand" href="./" aria-label="KenFilm, главная"><canvas id="hv" width="1000" height="360" role="img" aria-label="KenFilm"></canvas></a>
+<nav class="nav" aria-label="Основное меню"><a href="./" class="active" id="homeNav"><svg><use href="./icons.svg#home"/></svg><span>Главная</span></a><a href="#catalog" id="catalogNav"><svg><use href="./icons.svg#film"/></svg><span>Фильмы</span></a><button id="savedNav" aria-label="Избранное"><svg><use href="./icons.svg#bookmark"/></svg><span>Избранное</span></button></nav>
+<div class="tools"><button id="searchNav" class="iconbtn" aria-label="Поиск"><svg><use href="./icons.svg#search"/></svg></button><button id="theme" class="iconbtn" aria-label="Сменить тему"><svg><use href="./icons.svg#theme"/></svg></button></div>
+</div></header>
+<section class="hero"><div class="hero-photo"></div><div class="hero-content">
+<div class="hero-meta"><span>2019</span><span>3 ч 1 мин</span><span>Фантастика, приключения</span></div>
+<h1>Мстители:<br>Финал</h1>
+<p>После событий «Войны бесконечности» оставшиеся Мстители собираются вновь, чтобы изменить судьбу вселенной.</p>
+<div class="actions"><button id="featured" class="action"><svg><use href="./icons.svg#info"/></svg>О фильме</button><button id="heroSave" class="action secondary" aria-pressed="false"><svg><use href="./icons.svg#bookmark"/></svg><span>В избранное</span></button></div>
+</div></section>
+<main class="catalogue" id="catalog">
+<div class="catalogue-top"><h2 id="catalogTitle">Фильмы Marvel <span class="count" id="count"></span></h2>
+<div class="filters"><label class="search"><svg><use href="./icons.svg#search"/></svg><input id="query" placeholder="Поиск по названию" aria-label="Поиск фильмов"></label><label class="sortwrap"><svg><use href="./icons.svg#sort"/></svg><select id="sort" aria-label="Порядок фильмов"><option value="story">По хронологии</option><option value="release">По дате выхода</option></select></label></div></div>
+<div class="phasebar" id="tabs" aria-label="Фазы MCU"></div><div id="list"></div>
+<footer><span>KenFilm<br>Независимый каталог фильмов Marvel.</span><span>Изображения: <a href="https://www.themoviedb.org/">TMDB</a>. Проект не связан с Marvel Studios.<br><a href="./player.html">Тест плеера</a> &nbsp; <a href="./diagnostics.html">Диагностика</a></span></footer>
+</main>
+<dialog id="modal"><button class="iconbtn close" id="close" aria-label="Закрыть"><svg><use href="./icons.svg#close"/></svg></button><div class="detail" id="detail"></div></dialog>
+<div id="toast" role="status"><svg><use href="./icons.svg#check"/></svg><span></span></div>
 <script>
 const movies=[
 [1,1,1,1771,'Первый мститель',2011,'vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg',5],
@@ -44,21 +178,73 @@ const movies=[
 [5,2,31,447365,'Стражи Галактики. Часть 3',2023,'r2J02Z2OpNTctfOSN1Ydgii51I3.jpg',31],
 [5,3,32,609681,'Капитан Марвел 2',2023,'9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg',32],
 [5,4,33,822119,'Капитан Америка: Новый мир',2025,'pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg',33],
-[6,1,34,969681,'Человек-паук: Совершенно новый день',2026,'',34]
+[6,1,34,969681,'Человек-паук: Совершенно новый день',2026,'9JCQtDCSpPR2ld55yNlEg1VwcQo.jpg',34]
 ].map(([phase,story,index,id,title,year,poster,release])=>({phase,story,index,id,title,year,poster,release}));
-const $=id=>document.getElementById(id), names=['','Фаза I','Фаза II','Фаза III','Фаза IV','Фаза V','Фаза VI'];let selected=0;
-function posterURL(m){return m.poster?'https://image.tmdb.org/t/p/w500/'+m.poster:''}
-function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
-function poster(m){let p=el('div','poster');p.append(el('div','fallback',m.title));if(m.poster){let i=new Image();i.alt=m.title;i.loading='lazy';i.decoding='async';i.src=posterURL(m);i.onerror=()=>i.remove();p.append(i)}return p}
-function detail(m){const d=$('detail');d.replaceChildren();let cover=poster(m),info=el('div');info.append(el('div','eyebrow',names[m.phase]+' / '+m.year),el('h2','',m.title),el('p','','Позиция '+m.story+' внутри фазы по выбранной хронологии.'));let links=el('div','links'),tmdb=el('a','','О фильме на TMDB');tmdb.href='https://www.themoviedb.org/movie/'+m.id;tmdb.target='_blank';tmdb.rel='noopener noreferrer';let test=el('a','','Тест плеера');test.href='./player.html';links.append(tmdb,test);info.append(links);d.append(cover,info);$('modal').showModal()}
-function draw(){const q=$('query').value.trim().toLocaleLowerCase('ru'),out=$('list');out.replaceChildren();for(let n=1;n<=6;n++){if(selected&&selected!==n)continue;const found=movies.filter(m=>m.phase===n&&m.title.toLocaleLowerCase('ru').includes(q)).sort((a,b)=>$('sort').value==='story'?a.story-b.story:a.release-b.release);if(!found.length)continue;let section=el('section','phase');section.id='phase-'+n;let head=el('div','sectionHead');head.append(el('span','num',String(n).padStart(2,'0')),el('h2','',names[n]),el('small','',found.length+' из '+movies.filter(m=>m.phase===n).length));let grid=el('div','grid');found.forEach((m,i)=>{let b=el('button','movie');b.style.setProperty('--i',i);let p=poster(m);p.append(el('span','seq',String(i+1).padStart(2,'0')));b.append(p,el('h3','',m.title),el('div','meta',String(m.year)+' · Фильм'));b.onclick=()=>detail(m);grid.append(b)});section.append(head,grid);out.append(section)}if(!out.childElementCount)out.append(el('div','empty','Ничего не найдено'))}
-for(let n=0;n<=6;n++){let b=el('button','',n?names[n]:'Все фильмы');b.setAttribute('aria-pressed',String(n===0));b.onclick=()=>{selected=n;for(const x of $('tabs').children)x.setAttribute('aria-pressed',String(x===b));draw()};$('tabs').append(b)}$('query').oninput=draw;$('sort').onchange=draw;$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});$('begin').onclick=()=>{selected=0;$('query').value='';for(const [i,b] of [...$('tabs').children].entries())b.setAttribute('aria-pressed',String(i===0));draw()};try{document.body.classList.toggle('light',localStorage.getItem('kenfilm:theme')==='light')}catch{}$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('kenfilm:theme',document.body.classList.contains('light')?'light':'dark')}catch{}};draw();
-</script>
-<script>
+const synopsis=[
+'Во время Второй мировой войны Стив Роджерс получает шанс стать суперсолдатом и противостоять организации Гидра.',
+'Промышленник Тони Старк создаёт бронированный костюм и решает изменить свою жизнь.',
+'Тони Старк сталкивается с последствиями раскрытия своей личности и новым противником.',
+'Брюс Бэннер ищет способ контролировать силу Халка, пока за ним охотятся военные.',
+'Изгнанный из Асгарда Тор оказывается на Земле и должен доказать, что достоин своей силы.',
+'Ник Фьюри собирает команду героев, чтобы остановить вторжение Локи.',
+'После битвы за Нью-Йорк Тони Старк сталкивается с угрозой, которая ставит под удар его близких.',
+'Тору предстоит защитить Девять миров от древнего врага.',
+'Стив Роджерс и Наташа Романофф раскрывают заговор внутри Щ.И.Т. и встречают Зимнего солдата.',
+'Питер Квилл объединяется с группой беглецов, чтобы спасти галактику.',
+'Попытка защитить мир с помощью искусственного интеллекта оборачивается появлением Альтрона.',
+'Скотт Лэнг получает костюм, позволяющий изменять размеры, и соглашается на необычное ограбление.',
+'Кэрол Дэнверс открывает тайны своего прошлого и истинную природу своих способностей.',
+'Стражи продолжают путешествовать по космосу, а Питер Квилл узнаёт больше о своём происхождении.',
+'Разногласия о контроле над супергероями разделяют Мстителей на два лагеря.',
+'Т’Чалла возвращается в Ваканду, где его право на трон оказывается под угрозой.',
+'Питер Паркер пытается совмещать обычную школьную жизнь с ролью Человека-паука.',
+'После аварии талантливый хирург Стивен Стрэндж открывает мир магии.',
+'Тор возвращается в Асгард, чтобы предотвратить гибель своего дома.',
+'Скотт Лэнг и Хоуп ван Дайн отправляются в квантовый мир.',
+'Танос стремится собрать Камни Бесконечности, и героям приходится объединить силы.',
+'Оставшиеся Мстители ищут возможность исправить последствия победы Таноса.',
+'Питер Паркер отправляется в Европу, но путешествие превращается в новое испытание.',
+'Наташа Романофф возвращается к событиям своего прошлого и встречает прежнюю семью.',
+'Шан-Чи вынужден столкнуться с историей своей семьи и организацией Десять колец.',
+'Раскрытие личности Питера приводит к событиям, угрожающим границам мультивселенной.',
+'Доктор Стрэндж сталкивается с новыми опасностями в других реальностях.',
+'Ваканда переживает потерю короля и сталкивается с угрозой со стороны подводного государства.',
+'Тор отправляется в путешествие и встречает Джейн Фостер, обладающую необычной силой.',
+'Скотт Лэнг и его семья оказываются в квантовом мире.',
+'Стражи вновь объединяются, чтобы защитить одного из своих товарищей.',
+'Кэрол Дэнверс, Моника Рамбо и Камала Хан обнаруживают неожиданную связь своих сил.',
+'Сэм Уилсон в роли Капитана Америки оказывается в центре международного кризиса.',
+'Питер Паркер продолжает защищать Нью-Йорк и начинает новую главу своей жизни.'
+];
+const $=id=>document.getElementById(id);
+const names=['','Фаза 1','Фаза 2','Фаза 3','Фаза 4','Фаза 5','Фаза 6'];
+const ns='http://www.w3.org/2000/svg';
+function icon(name){const s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');u.setAttribute('href','./icons.svg#'+name);s.setAttribute('aria-hidden','true');s.append(u);return s}
+function el(tag,cls='',txt=''){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function safeGet(k,d){try{return JSON.parse(localStorage.getItem('kenfilm:'+k))??d}catch{return d}}
+function safeSave(k,v){try{localStorage.setItem('kenfilm:'+k,JSON.stringify(v))}catch{}}
+let saved=new Set(safeGet('favorites',[])),selected=0,onlySaved=false,toastTimer,opened=null;
+function toast(message){$('toast').lastElementChild.textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function updateHero(){let b=$('heroSave'),on=saved.has(299534);b.setAttribute('aria-pressed',String(on));b.replaceChildren(icon(on?'check':'bookmark'),el('span','',on?'В избранном':'В избранное'))}
+function toggleSave(m){let on=!saved.has(m.id);if(on)saved.add(m.id);else saved.delete(m.id);safeSave('favorites',[...saved]);updateHero();for(const b of document.querySelectorAll('[data-save]'))if(Number(b.dataset.save)===m.id){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');b.replaceChildren(icon(on?'check':'bookmark'))}if(onlySaved)draw();toast(on?'Добавлено в избранное':'Удалено из избранного')}
+function makePoster(m,interactive=true){let p=el(interactive?'button':'div','poster');if(interactive){p.type='button';p.setAttribute('aria-label','О фильме: '+m.title);p.onclick=()=>detail(m)}p.append(el('div','fallback',m.title));if(m.poster){let i=new Image();i.alt=m.title;i.loading='lazy';i.decoding='async';i.src='https://image.tmdb.org/t/p/w500/'+m.poster;i.onerror=()=>i.remove();p.append(i)}return p}
+function action(text,ico,fn,secondary=false){let b=el('button','action'+(secondary?' secondary':''));b.append(icon(ico),el('span','',text));b.onclick=fn;return b}
+function detail(m){opened=m;const d=$('detail');d.replaceChildren();let cover=makePoster(m,false),info=el('div');let meta=el('div','meta',m.year+' / '+names[m.phase]);let p=el('p','',synopsis[m.index-1]||'');info.append(meta,el('h2','',m.title),p);let links=el('div','actions'),tmdb=el('a','action');tmdb.append(icon('external'),el('span','','О фильме на TMDB'));tmdb.href='https://www.themoviedb.org/movie/'+m.id;tmdb.target='_blank';tmdb.rel='noopener noreferrer';const b=action(saved.has(m.id)?'В избранном':'В избранное',saved.has(m.id)?'check':'bookmark',()=>{toggleSave(m);b.replaceChildren(icon(saved.has(m.id)?'check':'bookmark'),el('span','',saved.has(m.id)?'В избранном':'В избранное'))},true);links.append(tmdb,b);info.append(links);d.append(cover,info);if(!$('modal').open)$('modal').showModal()}
+function card(m,i){let c=el('article','movie'),p=makePoster(m),seq=el('span','seq',String(i+1).padStart(2,'0')),mark=el('span','openmark');mark.append(icon('info'));p.append(seq,mark);let save=el('button','save');save.dataset.save=m.id;let on=saved.has(m.id);save.setAttribute('aria-pressed',String(on));save.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');save.append(icon(on?'check':'bookmark'));save.onclick=()=>toggleSave(m);let title=el('button','movietitle',m.title);title.onclick=()=>detail(m);c.append(p,save,title,el('div','meta',String(m.year)));return c}
+function draw(){const q=$('query').value.trim().toLocaleLowerCase('ru'),out=$('list');out.replaceChildren();let total=0;for(let n=1;n<=6;n++){if(selected&&selected!==n)continue;const found=movies.filter(m=>m.phase===n&&m.title.toLocaleLowerCase('ru').includes(q)&&(!onlySaved||saved.has(m.id))).sort((a,b)=>$('sort').value==='story'?a.story-b.story:a.release-b.release);if(!found.length)continue;total+=found.length;let section=el('section','phase');section.id='phase-'+n;let head=el('div','sectionHead'),h=el('h2','',names[n]);h.append(el('span','small',found.length+' фильмов'));head.append(h);let grid=el('div','grid'+(selected||q||onlySaved?' expanded':''));found.forEach((m,i)=>grid.append(card(m,i)));if(!grid.classList.contains('expanded')){let tools=el('div','rowtools'),prev=el('button'),next=el('button');prev.setAttribute('aria-label','Предыдущие фильмы');next.setAttribute('aria-label','Следующие фильмы');prev.append(icon('chevron'));next.append(icon('chevron'));prev.onclick=()=>grid.scrollBy({left:-grid.clientWidth*.8,behavior:'smooth'});next.onclick=()=>grid.scrollBy({left:grid.clientWidth*.8,behavior:'smooth'});function sync(){prev.disabled=grid.scrollLeft<2;next.disabled=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-3}grid.addEventListener('scroll',sync,{passive:true});requestAnimationFrame(sync);tools.append(prev,next);head.append(tools)}section.append(head,grid);out.append(section)}$('count').textContent=total+' из '+movies.length;if(!total){let e=el('div','empty');e.append(icon(onlySaved?'bookmark':'search'),el('div','',onlySaved?'В избранном пока ничего нет':'Ничего не найдено'));out.append(e)}}
+function tab(n){selected=n;onlySaved=false;$('catalogTitle').firstChild.textContent='Фильмы Marvel ';$('savedNav').classList.remove('active');for(const [i,b] of [...$('tabs').children].entries())b.setAttribute('aria-pressed',String(i===n));draw()}
+for(let n=0;n<=6;n++){let b=el('button');if(!n)b.append(icon('grid'));b.append(el('span','',n?names[n]:'Все фильмы'));b.setAttribute('aria-pressed',String(n===0));b.onclick=()=>tab(n);$('tabs').append(b)}
+$('query').oninput=draw;$('sort').onchange=draw;$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+$('savedNav').onclick=()=>{onlySaved=true;selected=0;$('query').value='';$('catalogTitle').firstChild.textContent='Избранное ';$('savedNav').classList.add('active');for(const b of $('tabs').children)b.setAttribute('aria-pressed','false');draw();$('catalog').scrollIntoView({behavior:'smooth'})};
+$('catalogNav').onclick=()=>tab(0);$('searchNav').onclick=()=>{$('catalog').scrollIntoView({behavior:'smooth'});$('query').focus({preventScroll:true})};
+$('featured').onclick=()=>detail(movies.find(m=>m.id===299534));$('heroSave').onclick=()=>toggleSave(movies.find(m=>m.id===299534));
+document.body.classList.toggle('light',safeGet('theme-v2','dark')==='light');$('theme').onclick=()=>{document.body.classList.toggle('light');safeSave('theme-v2',document.body.classList.contains('light')?'light':'dark')};
+updateHero();draw();
+</script><script>
 (()=>{
 'use strict';
 const c=document.getElementById('hv'),g=c.getContext('2d');
-const W=1000,H=360,N=2200,hold=1.65,move=2.35,seg=hold+move;
+const W=1000,H=360,N=2200,hold=1.2,move=1.5,seg=hold+move;
 const specs=[
  {word:'KenFilm',font:'800 190px "Trebuchet MS", system-ui, sans-serif',stretch:1.07,bg:[17,20,30],a:[255,230,202],b:[251,139,112]},
  {word:'your cinema.',font:'italic bold 190px Georgia, "Times New Roman", serif',stretch:1.08,bg:[15,27,26],a:[221,255,207],b:[70,218,191]},
@@ -106,8 +292,8 @@ let time=0,last=null,visible=true,raf=0;const reduce=matchMedia('(prefers-reduce
 function render(){
  const t=((time%total)+total)%total,k=Math.min(states.length-1,Math.floor(t/seg)),local=t-k*seg;
  const A=states[k],B=states[(k+1)%states.length],u=clamp((local-hold)/move),v=smooth(u);
- g.fillStyle=rgb(mix(A.bg,B.bg,v));g.fillRect(0,0,W,H);
- const a=mix(A.a,B.a,v),b=mix(A.b,B.b,v),colors=Array.from({length:64},(_,i)=>rgb(mix(a,b,i/63)));
+ g.clearRect(0,0,W,H);
+ const a=document.body.classList.contains('light')?[25,28,34]:mix(A.a,B.a,v),b=document.body.classList.contains('light')?[78,85,96]:mix(A.b,B.b,v),colors=Array.from({length:64},(_,i)=>rgb(mix(a,b,i/63)));
  for(let i=0;i<N;i++){
   const p=A.points[i],q=B.points[i],delay=(p[0]/W)*.19+(i%11)*.006,z=smooth((u-delay)/(.75)),wave=Math.sin(Math.PI*z)**2;
   const x=lerp(p[0],q[0],z)+wave*Math.sin(i*.137)*18;
@@ -118,7 +304,7 @@ function render(){
 }
 function tick(now){raf=0;if(!visible||document.hidden||reduce.matches){last=null;return}if(last===null)last=now;const dt=Math.max(0,Math.min(.075,(now-last)/1000));last=now;time=(time+dt)%total;render();raf=requestAnimationFrame(tick)}
 function resume(){if(!raf&&visible&&!document.hidden&&!reduce.matches){last=null;raf=requestAnimationFrame(tick)}}
-if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)resume();else{cancelAnimationFrame(raf);raf=0;last=null}}).observe(c);
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=null}else resume()});reduce.addEventListener?.('change',()=>{if(reduce.matches){cancelAnimationFrame(raf);raf=0;time=0;render()}else resume()});render();resume();
 })();
 </script></body></html>
