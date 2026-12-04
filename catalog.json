@@ -1,0 +1,342 @@
+[
+  {
+    "phase": 1,
+    "story": 1,
+    "index": 1,
+    "id": 1771,
+    "title": "Первый мститель",
+    "year": 2011,
+    "poster": "vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
+    "release": 5
+  },
+  {
+    "phase": 1,
+    "story": 2,
+    "index": 2,
+    "id": 1726,
+    "title": "Железный человек",
+    "year": 2008,
+    "poster": "78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+    "release": 1
+  },
+  {
+    "phase": 1,
+    "story": 3,
+    "index": 3,
+    "id": 10138,
+    "title": "Железный человек 2",
+    "year": 2010,
+    "poster": "6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg",
+    "release": 3
+  },
+  {
+    "phase": 1,
+    "story": 4,
+    "index": 4,
+    "id": 1724,
+    "title": "Невероятный Халк",
+    "year": 2008,
+    "poster": "gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg",
+    "release": 2
+  },
+  {
+    "phase": 1,
+    "story": 5,
+    "index": 5,
+    "id": 10195,
+    "title": "Тор",
+    "year": 2011,
+    "poster": "prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg",
+    "release": 4
+  },
+  {
+    "phase": 1,
+    "story": 6,
+    "index": 6,
+    "id": 24428,
+    "title": "Мстители",
+    "year": 2012,
+    "poster": "RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+    "release": 6
+  },
+  {
+    "phase": 2,
+    "story": 1,
+    "index": 7,
+    "id": 68721,
+    "title": "Железный человек 3",
+    "year": 2013,
+    "poster": "qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg",
+    "release": 7
+  },
+  {
+    "phase": 2,
+    "story": 2,
+    "index": 8,
+    "id": 76338,
+    "title": "Тор 2: Царство тьмы",
+    "year": 2013,
+    "poster": "wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg",
+    "release": 8
+  },
+  {
+    "phase": 2,
+    "story": 3,
+    "index": 9,
+    "id": 100402,
+    "title": "Первый мститель: Другая война",
+    "year": 2014,
+    "poster": "tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg",
+    "release": 9
+  },
+  {
+    "phase": 2,
+    "story": 4,
+    "index": 10,
+    "id": 118340,
+    "title": "Стражи Галактики",
+    "year": 2014,
+    "poster": "r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
+    "release": 10
+  },
+  {
+    "phase": 2,
+    "story": 5,
+    "index": 11,
+    "id": 99861,
+    "title": "Мстители: Эра Альтрона",
+    "year": 2015,
+    "poster": "4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg",
+    "release": 11
+  },
+  {
+    "phase": 2,
+    "story": 6,
+    "index": 12,
+    "id": 102899,
+    "title": "Человек-муравей",
+    "year": 2015,
+    "poster": "rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg",
+    "release": 12
+  },
+  {
+    "phase": 3,
+    "story": 1,
+    "index": 13,
+    "id": 299537,
+    "title": "Капитан Марвел",
+    "year": 2019,
+    "poster": "AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg",
+    "release": 21
+  },
+  {
+    "phase": 3,
+    "story": 2,
+    "index": 14,
+    "id": 283995,
+    "title": "Стражи Галактики. Часть 2",
+    "year": 2017,
+    "poster": "y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
+    "release": 15
+  },
+  {
+    "phase": 3,
+    "story": 3,
+    "index": 15,
+    "id": 271110,
+    "title": "Первый мститель: Противостояние",
+    "year": 2016,
+    "poster": "rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
+    "release": 13
+  },
+  {
+    "phase": 3,
+    "story": 4,
+    "index": 16,
+    "id": 284054,
+    "title": "Чёрная пантера",
+    "year": 2018,
+    "poster": "uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
+    "release": 18
+  },
+  {
+    "phase": 3,
+    "story": 5,
+    "index": 17,
+    "id": 315635,
+    "title": "Человек-паук: Возвращение домой",
+    "year": 2017,
+    "poster": "c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+    "release": 16
+  },
+  {
+    "phase": 3,
+    "story": 6,
+    "index": 18,
+    "id": 284052,
+    "title": "Доктор Стрэндж",
+    "year": 2016,
+    "poster": "uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
+    "release": 14
+  },
+  {
+    "phase": 3,
+    "story": 7,
+    "index": 19,
+    "id": 284053,
+    "title": "Тор: Рагнарёк",
+    "year": 2017,
+    "poster": "rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
+    "release": 17
+  },
+  {
+    "phase": 3,
+    "story": 8,
+    "index": 20,
+    "id": 363088,
+    "title": "Человек-муравей и Оса",
+    "year": 2018,
+    "poster": "eivQmS3wqzqnQWILHLc4FsEfcgl.jpg",
+    "release": 20
+  },
+  {
+    "phase": 3,
+    "story": 9,
+    "index": 21,
+    "id": 299536,
+    "title": "Мстители: Война бесконечности",
+    "year": 2018,
+    "poster": "7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+    "release": 19
+  },
+  {
+    "phase": 3,
+    "story": 10,
+    "index": 22,
+    "id": 299534,
+    "title": "Мстители: Финал",
+    "year": 2019,
+    "poster": "or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    "release": 22
+  },
+  {
+    "phase": 3,
+    "story": 11,
+    "index": 23,
+    "id": 429617,
+    "title": "Человек-паук: Вдали от дома",
+    "year": 2019,
+    "poster": "4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
+    "release": 23
+  },
+  {
+    "phase": 4,
+    "story": 1,
+    "index": 24,
+    "id": 497698,
+    "title": "Чёрная вдова",
+    "year": 2021,
+    "poster": "qAZ0pzat24kLdO3o8ejmbLxyOac.jpg",
+    "release": 24
+  },
+  {
+    "phase": 4,
+    "story": 2,
+    "index": 25,
+    "id": 566525,
+    "title": "Шан-Чи и легенда десяти колец",
+    "year": 2021,
+    "poster": "1BIoJGKbXjdFDAqUEiA2VHqkK1Z.jpg",
+    "release": 25
+  },
+  {
+    "phase": 4,
+    "story": 3,
+    "index": 26,
+    "id": 634649,
+    "title": "Человек-паук: Нет пути домой",
+    "year": 2021,
+    "poster": "1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "release": 26
+  },
+  {
+    "phase": 4,
+    "story": 4,
+    "index": 27,
+    "id": 453395,
+    "title": "Доктор Стрэндж: В мультивселенной безумия",
+    "year": 2022,
+    "poster": "9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg",
+    "release": 27
+  },
+  {
+    "phase": 4,
+    "story": 5,
+    "index": 28,
+    "id": 505642,
+    "title": "Чёрная пантера: Ваканда навеки",
+    "year": 2022,
+    "poster": "sv1xJUazXeYqALzczSZ3O6nkH75.jpg",
+    "release": 29
+  },
+  {
+    "phase": 4,
+    "story": 6,
+    "index": 29,
+    "id": 616037,
+    "title": "Тор: Любовь и гром",
+    "year": 2022,
+    "poster": "pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg",
+    "release": 28
+  },
+  {
+    "phase": 5,
+    "story": 1,
+    "index": 30,
+    "id": 640146,
+    "title": "Человек-муравей и Оса: Квантомания",
+    "year": 2023,
+    "poster": "ngl2FKBlU4fhbdsrtdom9LVLBXw.jpg",
+    "release": 30
+  },
+  {
+    "phase": 5,
+    "story": 2,
+    "index": 31,
+    "id": 447365,
+    "title": "Стражи Галактики. Часть 3",
+    "year": 2023,
+    "poster": "r2J02Z2OpNTctfOSN1Ydgii51I3.jpg",
+    "release": 31
+  },
+  {
+    "phase": 5,
+    "story": 3,
+    "index": 32,
+    "id": 609681,
+    "title": "Капитан Марвел 2",
+    "year": 2023,
+    "poster": "9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg",
+    "release": 32
+  },
+  {
+    "phase": 5,
+    "story": 4,
+    "index": 33,
+    "id": 822119,
+    "title": "Капитан Америка: Новый мир",
+    "year": 2025,
+    "poster": "pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
+    "release": 33
+  },
+  {
+    "phase": 6,
+    "story": 1,
+    "index": 34,
+    "id": 969681,
+    "title": "Человек-паук: Совершенно новый день",
+    "year": 2026,
+    "poster": "9JCQtDCSpPR2ld55yNlEg1VwcQo.jpg",
+    "release": 34
+  }
+]
