@@ -8,7 +8,7 @@
 </style></head><body><header><a class="logo" href="./">Ken<span>Film</span></a><div class="tag">ПЛЕЕР / v1.0</div></header>
 <main><div class="crumb"><a href="./">Главная</a> / <span id="crumbLabel">Тест плеера</span></div><h1 id="movieTitle">Тест воспроизведения</h1><p id="subtitle">Тест HD-видео через собственный плеер и официальный RUTUBE embed.</p>
 <div class="sources" aria-label="Источник"><a href="./diagnostics.html" class="source-link" style="align-self:center;padding:9px 14px;border:1px solid #44454c;border-radius:8px;text-decoration:none"><svg aria-hidden="true"><use href="./icons.svg#settings"/></svg>Диагностика RUTUBE</a><button id="rut" aria-pressed="false">RUTUBE</button><button id="native" aria-pressed="true">Свой плеер · HD</button><button id="direct" type="button">Прямой поток</button><button id="lampac" type="button">Lampac</button><button id="local">Открыть файл</button><input id="file" type="file" accept="video/*" hidden><button id="retry">Перезагрузить видео</button><button id="controlMode" aria-pressed="true" hidden>Интерфейс KenFilm</button></div>
-<section class="connection" id="connection" hidden><div class="connectionHead"><strong id="connectionTitle">Источник</strong><button id="connectionClose" type="button" aria-label="Закрыть">×</button></div><form id="directForm" hidden><label for="directUrl">Адрес разрешённого видеопотока</label><div class="connectRow"><input id="directUrl" type="url" required placeholder="https://…/master.m3u8"><select id="directType" aria-label="Формат"><option value="auto">Авто</option><option value="hls">HLS</option><option value="mp4">MP4</option></select><button type="submit">Воспроизвести</button></div><p>HLS или MP4. Сервер должен разрешать воспроизведение в браузере.</p></form><form id="lampacForm" hidden><label for="lampacUrl">Адрес вашего сервера Lampac</label><div class="connectRow"><input id="lampacUrl" type="url" required placeholder="https://lampac.example.org"><button type="submit">Проверить сервер</button></div><p id="lampacStatus" role="status">Введите HTTPS-адрес. GitHub Pages не запускает серверные приложения.</p><div id="lampacBuild"></div><p>Для просмотра нужен разрешённый прямой видеопоток от вашего источника. Проверка сервера сама по себе не подтверждает наличие видео.</p><a href="https://docs.lampac.dev/quickstart" target="_blank" rel="noopener noreferrer">Документация установки</a></form></section><section class="shell" id="playerShell"><div class="screen" id="screen"></div><div class="captionBand" id="captionBand" hidden><span id="captionText"></span></div>
+<section class="connection" id="connection" hidden><div class="connectionHead"><strong id="connectionTitle">Источник</strong><button id="connectionClose" type="button" aria-label="Закрыть">×</button></div><form id="directForm" hidden><label for="directUrl">Адрес разрешённого видеопотока</label><div class="connectRow"><input id="directUrl" type="url" required placeholder="https://…/master.m3u8"><select id="directType" aria-label="Формат"><option value="auto">Авто</option><option value="hls">HLS</option><option value="mp4">MP4</option></select><button type="submit">Воспроизвести</button></div><p>HLS или MP4. Сервер должен разрешать воспроизведение в браузере.</p></form><form id="lampacForm" hidden><label for="lampacUrl">Адрес вашего сервера Lampac</label><div class="connectRow"><input id="lampacUrl" type="url" required placeholder="https://lampac.example.org"><button type="submit">Проверить сервер</button></div><p id="lampacStatus" role="status">Введите HTTPS-адрес. GitHub Pages не запускает серверные приложения.</p><div id="lampacBuild"></div><div class="connectRow" style="margin-top:12px"><button type="button" id="lampacFind" disabled>Проверить источники фильма</button></div><p id="lampacFindStatus" role="status"></p><div id="lampacResults"></div><p>Для просмотра нужен разрешённый прямой видеопоток от вашего источника. Проверка сервера сама по себе не подтверждает наличие видео.</p><a href="https://docs.lampac.dev/quickstart" target="_blank" rel="noopener noreferrer">Документация установки</a></form></section><section class="shell" id="playerShell"><div class="screen" id="screen"></div><div class="captionBand" id="captionBand" hidden><span id="captionText"></span></div>
 <div class="controls" id="controlPanel"><div class="line" id="seekRow"><input class="seek" id="seek" aria-label="Позиция видео" type="range" min="0" max="1" value="0" step=".1" disabled><span class="time" id="time">00:00 / 00:00</span></div>
 <div class="line"><button id="play" disabled>▶ Играть</button><button id="back" disabled>−10 сек</button><button id="forward" disabled>+10 сек</button><label id="volumeGroup">Звук <input id="volume" aria-label="Громкость" type="range" min="0" max="100" value="80" style="width:85px" disabled></label><div class="spacer"></div><select id="speed" aria-label="Скорость" disabled><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><select id="quality" aria-label="Качество" disabled><option value="-1">Авто</option></select><button id="cc" aria-pressed="false" title="Субтитры">Субтитры</button><button id="brightToggle" type="button" aria-expanded="false" title="Яркость">Яркость</button><button id="full">Полный экран</button></div>
 <span id="resolution" class="status"></span><span id="status" class="status" role="status">Загрузка…</span></div>
@@ -159,9 +159,9 @@ $('lampac').onclick=()=>showConnection('lampac');
 $('connectionClose').onclick=()=>$('connection').hidden=true;
 function httpsUrl(value){const u=new URL(value);if(u.protocol!=='https:'&&!(location.protocol==='http:'&&u.protocol==='http:'))throw Error('Для этой страницы требуется HTTPS.');if(u.username||u.password)throw Error('Не передавайте пароль в URL.');return u}
 $('directForm').onsubmit=e=>{e.preventDefault();try{const u=httpsUrl($('directUrl').value.trim());if(localURL){URL.revokeObjectURL(localURL);localURL=''}record();directURL=u.href;directFormat=$('directType').value;$('connection').hidden=true;load('native',true);$('notice').textContent='Прямой видеопоток · HTML5 KenFilm';}catch(err){$('sourceMessage').hidden=false;$('sourceMessage').textContent=err.message}};
-try{$('lampacUrl').value=localStorage.getItem('kenfilm:lampac-base')||''}catch{}
+let lampacBase='';try{$('lampacUrl').value=localStorage.getItem('kenfilm:lampac-base')||''}catch{}
 $('lampacForm').onsubmit=async e=>{
- e.preventDefault();const st=$('lampacStatus'),out=$('lampacBuild');out.textContent='';st.textContent='Проверка соединения…';
+ e.preventDefault();lampacBase='';$('lampacFind').disabled=true;$('lampacResults').replaceChildren();$('lampacFindStatus').textContent='';const st=$('lampacStatus'),out=$('lampacBuild');out.textContent='';st.textContent='Проверка соединения…';
  const submit=e.currentTarget.querySelector('button[type=submit]');submit.disabled=true;
  try{
   const base=httpsUrl($('lampacUrl').value.trim());if(base.search||base.hash)throw Error('Введите базовый адрес без параметров.');
@@ -169,9 +169,28 @@ $('lampacForm').onsubmit=async e=>{
   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const info=await response.json();if(!info||typeof info.version!=='string')throw Error('Ответ не соответствует API Lampac.');
-  st.textContent='Сервер отвечает. Версия '+info.version;out.textContent=[info.name,info.runtime,info.commit].filter(x=>typeof x==='string').join(' · ');
+  lampacBase=base.href.replace(/\/+$/,'');$('lampacFind').disabled=!/^\d+$/.test(params.get('tmdb')||'');st.textContent='Сервер отвечает. Версия '+info.version;out.textContent=[info.name,info.runtime,info.commit].filter(x=>typeof x==='string').join(' · ');
   try{localStorage.setItem('kenfilm:lampac-base',base.href.replace(/\/+$/,''))}catch{}
  }catch(err){st.textContent='Не удалось подключиться: '+err.message+'. Проверьте HTTPS, доступность сервера и CORS.'}finally{submit.disabled=false}
+};
+
+
+$('lampacUrl').addEventListener('input',()=>{lampacBase='';$('lampacFind').disabled=true});
+$('lampacFind').onclick=async()=>{
+ if(!lampacBase)return;
+ const id=params.get('tmdb')||'',year=params.get('year')||'',status=$('lampacFindStatus'),out=$('lampacResults'),button=$('lampacFind');
+ if(!/^\d+$/.test(id)){status.textContent='Откройте фильм из каталога.';return}
+ button.disabled=true;out.replaceChildren();status.textContent='Проверка источников на вашем сервере…';
+ try{
+  const url=new URL(lampacBase+'/lite/events');
+  for(const [k,v] of Object.entries({id,serial:'0',title:movieTitle,year,source:'tmdb'}))url.searchParams.set(k,v);
+  const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const result=await response.json(),items=Array.isArray(result)?result:Array.isArray(result.online)?result.online:[];
+  let count=0;for(const item of items.slice(0,100)){if(!item||typeof item.name!=='string')continue;const line=document.createElement('p');line.textContent=item.name+' — '+(item.show===true?'найдено':item.show===false?'не найдено':'статус неизвестен');out.append(line);count++}
+  status.textContent=count?'Ответ сервера: '+count+' источников. Наличие разрешённого прямого потока проверяется отдельно.':'Источники не найдены или сервер вернул другой формат.';
+ }catch(err){status.textContent='Не удалось проверить источники: '+err.message}
+ finally{button.disabled=!lampacBase}
 };
 
 load(watch?'rut':'native');
