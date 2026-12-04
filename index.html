@@ -19,7 +19,7 @@ svg{display:block;width:22px;height:22px;flex-shrink:0}
 header{height:var(--head);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .top{height:100%;padding:0 var(--gutter);display:flex;align-items:center;gap:34px;max-width:1920px;margin:auto}
 .brand{width:178px;height:64px;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
-.brand canvas{width:100%;height:auto;display:block}
+.brand canvas{width:100%;height:auto;display:block;image-rendering:auto}
 .nav{display:flex;align-items:center;gap:26px;height:100%}
 .nav a,.nav button{display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:0;padding:0;height:100%;font-size:14px;color:var(--muted);position:relative;transition:color .18s}
 .nav a:hover,.nav button:hover,.nav .active{color:var(--text)}
@@ -88,7 +88,7 @@ body.light #theme svg{transform:rotate(180deg)}
 .poster:hover img{transform:scale(1.055)}
 .poster:active{transform:scale(.975)}
 .seq{position:absolute;z-index:2;bottom:8px;left:9px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-.openmark{position:absolute;z-index:2;bottom:8px;right:8px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#111720b8;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;backdrop-filter:blur(6px)}
+.openmark{position:absolute;z-index:2;bottom:8px;right:8px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#111720b8;opacity:.85;transform:translateX(0);transition:opacity .2s,transform .2s;backdrop-filter:blur(6px)}
 .poster:hover .openmark,.poster:focus-visible .openmark{opacity:1;transform:translateX(0)}
 .openmark svg{width:18px;height:18px}
 .save{position:absolute;right:8px;top:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;background:#10141bc9;color:#fff;border:0;border-radius:6px;backdrop-filter:blur(5px);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s,background .2s}
@@ -127,13 +127,13 @@ dialog[open]{animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
 <header><div class="top">
 <a class="brand" href="./" aria-label="KenFilm, главная"><canvas id="hv" width="1000" height="360" role="img" aria-label="KenFilm"></canvas></a>
 <nav class="nav" aria-label="Основное меню"><a href="./" class="active" id="homeNav"><svg><use href="./icons.svg#home"/></svg><span>Главная</span></a><a href="#catalog" id="catalogNav"><svg><use href="./icons.svg#film"/></svg><span>Фильмы</span></a><button id="savedNav" aria-label="Избранное"><svg><use href="./icons.svg#bookmark"/></svg><span>Избранное</span></button></nav>
-<div class="tools"><button id="searchNav" class="iconbtn" aria-label="Поиск"><svg><use href="./icons.svg#search"/></svg></button><button id="theme" class="iconbtn" aria-label="Сменить тему"><svg><use href="./icons.svg#theme"/></svg></button></div>
+<div class="tools"><button id="searchNav" class="iconbtn" aria-label="Поиск"><svg><use href="./icons.svg#search"/></svg></button><button id="motion" class="iconbtn" aria-label="Приостановить анимацию логотипа" aria-pressed="false" title="Анимация логотипа"><svg><use href="./icons.svg#pause"/></svg></button><button id="theme" class="iconbtn" aria-label="Сменить тему"><svg><use href="./icons.svg#theme"/></svg></button></div>
 </div></header>
 <section class="hero"><div class="hero-photo"></div><div class="hero-content">
 <div class="hero-meta"><span>2019</span><span>3 ч 1 мин</span><span>Фантастика, приключения</span></div>
 <h1>Мстители:<br>Финал</h1>
 <p>После событий «Войны бесконечности» оставшиеся Мстители собираются вновь, чтобы изменить судьбу вселенной.</p>
-<div class="actions"><button id="featured" class="action"><svg><use href="./icons.svg#info"/></svg>О фильме</button><button id="heroSave" class="action secondary" aria-pressed="false"><svg><use href="./icons.svg#bookmark"/></svg><span>В избранное</span></button></div>
+<div class="actions"><button id="featured" class="action"><svg><use href="./icons.svg#play"/></svg>Смотреть</button><button id="heroSave" class="action secondary" aria-pressed="false"><svg><use href="./icons.svg#bookmark"/></svg><span>В избранное</span></button></div>
 </div></section>
 <main class="catalogue" id="catalog">
 <div class="catalogue-top"><h2 id="catalogTitle">Фильмы Marvel <span class="count" id="count"></span></h2>
@@ -141,7 +141,7 @@ dialog[open]{animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
 <div class="phasebar" id="tabs" aria-label="Фазы MCU"></div><div id="list"></div>
 <footer><span>KenFilm<br>Независимый каталог фильмов Marvel.</span><span>Изображения: <a href="https://www.themoviedb.org/">TMDB</a>. Проект не связан с Marvel Studios.<br><a href="./player.html">Тест плеера</a> &nbsp; <a href="./diagnostics.html">Диагностика</a></span></footer>
 </main>
-<dialog id="modal"><button class="iconbtn close" id="close" aria-label="Закрыть"><svg><use href="./icons.svg#close"/></svg></button><div class="detail" id="detail"></div></dialog>
+
 <div id="toast" role="status"><svg><use href="./icons.svg#check"/></svg><span></span></div>
 <script>
 const movies=[
@@ -180,42 +180,7 @@ const movies=[
 [5,4,33,822119,'Капитан Америка: Новый мир',2025,'pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg',33],
 [6,1,34,969681,'Человек-паук: Совершенно новый день',2026,'9JCQtDCSpPR2ld55yNlEg1VwcQo.jpg',34]
 ].map(([phase,story,index,id,title,year,poster,release])=>({phase,story,index,id,title,year,poster,release}));
-const synopsis=[
-'Во время Второй мировой войны Стив Роджерс получает шанс стать суперсолдатом и противостоять организации Гидра.',
-'Промышленник Тони Старк создаёт бронированный костюм и решает изменить свою жизнь.',
-'Тони Старк сталкивается с последствиями раскрытия своей личности и новым противником.',
-'Брюс Бэннер ищет способ контролировать силу Халка, пока за ним охотятся военные.',
-'Изгнанный из Асгарда Тор оказывается на Земле и должен доказать, что достоин своей силы.',
-'Ник Фьюри собирает команду героев, чтобы остановить вторжение Локи.',
-'После битвы за Нью-Йорк Тони Старк сталкивается с угрозой, которая ставит под удар его близких.',
-'Тору предстоит защитить Девять миров от древнего врага.',
-'Стив Роджерс и Наташа Романофф раскрывают заговор внутри Щ.И.Т. и встречают Зимнего солдата.',
-'Питер Квилл объединяется с группой беглецов, чтобы спасти галактику.',
-'Попытка защитить мир с помощью искусственного интеллекта оборачивается появлением Альтрона.',
-'Скотт Лэнг получает костюм, позволяющий изменять размеры, и соглашается на необычное ограбление.',
-'Кэрол Дэнверс открывает тайны своего прошлого и истинную природу своих способностей.',
-'Стражи продолжают путешествовать по космосу, а Питер Квилл узнаёт больше о своём происхождении.',
-'Разногласия о контроле над супергероями разделяют Мстителей на два лагеря.',
-'Т’Чалла возвращается в Ваканду, где его право на трон оказывается под угрозой.',
-'Питер Паркер пытается совмещать обычную школьную жизнь с ролью Человека-паука.',
-'После аварии талантливый хирург Стивен Стрэндж открывает мир магии.',
-'Тор возвращается в Асгард, чтобы предотвратить гибель своего дома.',
-'Скотт Лэнг и Хоуп ван Дайн отправляются в квантовый мир.',
-'Танос стремится собрать Камни Бесконечности, и героям приходится объединить силы.',
-'Оставшиеся Мстители ищут возможность исправить последствия победы Таноса.',
-'Питер Паркер отправляется в Европу, но путешествие превращается в новое испытание.',
-'Наташа Романофф возвращается к событиям своего прошлого и встречает прежнюю семью.',
-'Шан-Чи вынужден столкнуться с историей своей семьи и организацией Десять колец.',
-'Раскрытие личности Питера приводит к событиям, угрожающим границам мультивселенной.',
-'Доктор Стрэндж сталкивается с новыми опасностями в других реальностях.',
-'Ваканда переживает потерю короля и сталкивается с угрозой со стороны подводного государства.',
-'Тор отправляется в путешествие и встречает Джейн Фостер, обладающую необычной силой.',
-'Скотт Лэнг и его семья оказываются в квантовом мире.',
-'Стражи вновь объединяются, чтобы защитить одного из своих товарищей.',
-'Кэрол Дэнверс, Моника Рамбо и Камала Хан обнаруживают неожиданную связь своих сил.',
-'Сэм Уилсон в роли Капитана Америки оказывается в центре международного кризиса.',
-'Питер Паркер продолжает защищать Нью-Йорк и начинает новую главу своей жизни.'
-];
+const sources=["505ec920a355430192d38ce98e456a2f","35d21fea8c45ef65f76a4caa12db7130","6d27f75796b38cde6901804c727ae752","e6806c267ce3fd82f024da8d944f9335","d1a9b4df10b643ac96719e082b563ff9","e7fa3f8316733b04210c53a801af38e0","7da6aee60c9a68c7a312114d62b8b6ee","8f59c3df6cf703b745b90e2f777c05ba","f3c5e61047c221f48daaf9d79ea75401","445ca7e1d4dac4fd397ea9b34b6f0d72","332f20e9c853aa711903ff79c1cac3a7","675aa50779394cf8463d9c032c0f1511","6c96f5ddf215455c633ecf7d48eeab25","bc043ebbedb7f2ea647b5da7cbfa5f6b","1862ac44f25f9c52be82d91e7e9c1843","2a6c476603d9e98106255f972e8e4a4a","548511b3d6154aacd1577cf58550ef3f","90fe14dd7c07793bec441e58ecbbbaed","89c78e27216be4375355c66d215af1de","19225b1fcdb4c14fd0d45fffc00ed8da","c6803543d290cd04d3002799a6a8bf1c","443aaa3bbcac9de9a6d15f1ceae50153","301cefc5161846ebf191870ef69f69a9","a850ef66a778306d4b85b8bfdcfd7873","7fa720b03721c849e597e4eaf7db9b99","69bdad2a1ad8105c5bb8b1adc0c32bf8","40356a6555e6e8057d6d3aa43df647c6","a37b9770e2788aa39107d9f29a1d3e91","02e4da7f884618a6fbfcbb97338e4393","3c3402b7cea89dc458bd6c30a898bd34","e1cc83f5d6e57413a5290778a53fe654","dfa2660a6b93a1a37d208f093815aa8b","e2d48dc06442a27bccfa4213b8e9f2f0","6e62ad497b0bfb57c9c0b108e9d97911"];
 const $=id=>document.getElementById(id);
 const names=['','Фаза 1','Фаза 2','Фаза 3','Фаза 4','Фаза 5','Фаза 6'];
 const ns='http://www.w3.org/2000/svg';
@@ -227,14 +192,14 @@ let saved=new Set(safeGet('favorites',[])),selected=0,onlySaved=false,toastTimer
 function toast(message){$('toast').lastElementChild.textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
 function updateHero(){let b=$('heroSave'),on=saved.has(299534);b.setAttribute('aria-pressed',String(on));b.replaceChildren(icon(on?'check':'bookmark'),el('span','',on?'В избранном':'В избранное'))}
 function toggleSave(m){let on=!saved.has(m.id);if(on)saved.add(m.id);else saved.delete(m.id);safeSave('favorites',[...saved]);updateHero();for(const b of document.querySelectorAll('[data-save]'))if(Number(b.dataset.save)===m.id){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');b.replaceChildren(icon(on?'check':'bookmark'))}if(onlySaved)draw();toast(on?'Добавлено в избранное':'Удалено из избранного')}
-function makePoster(m,interactive=true){let p=el(interactive?'button':'div','poster');if(interactive){p.type='button';p.setAttribute('aria-label','О фильме: '+m.title);p.onclick=()=>detail(m)}p.append(el('div','fallback',m.title));if(m.poster){let i=new Image();i.alt=m.title;i.loading='lazy';i.decoding='async';i.src='https://image.tmdb.org/t/p/w500/'+m.poster;i.onerror=()=>i.remove();p.append(i)}return p}
+function makePoster(m,interactive=true){let p=el(interactive?'button':'div','poster');if(interactive){p.type='button';p.setAttribute('aria-label','Смотреть: '+m.title);p.onclick=()=>detail(m)}p.append(el('div','fallback',m.title));if(m.poster){let i=new Image();i.alt=m.title;i.loading='lazy';i.decoding='async';i.src='https://image.tmdb.org/t/p/w500/'+m.poster;i.onerror=()=>i.remove();p.append(i)}return p}
 function action(text,ico,fn,secondary=false){let b=el('button','action'+(secondary?' secondary':''));b.append(icon(ico),el('span','',text));b.onclick=fn;return b}
-function detail(m){opened=m;const d=$('detail');d.replaceChildren();let cover=makePoster(m,false),info=el('div');let meta=el('div','meta',m.year+' / '+names[m.phase]);let p=el('p','',synopsis[m.index-1]||'');info.append(meta,el('h2','',m.title),p);let links=el('div','actions'),tmdb=el('a','action');tmdb.append(icon('external'),el('span','','О фильме на TMDB'));tmdb.href='https://www.themoviedb.org/movie/'+m.id;tmdb.target='_blank';tmdb.rel='noopener noreferrer';const b=action(saved.has(m.id)?'В избранном':'В избранное',saved.has(m.id)?'check':'bookmark',()=>{toggleSave(m);b.replaceChildren(icon(saved.has(m.id)?'check':'bookmark'),el('span','',saved.has(m.id)?'В избранном':'В избранное'))},true);links.append(tmdb,b);info.append(links);d.append(cover,info);if(!$('modal').open)$('modal').showModal()}
-function card(m,i){let c=el('article','movie'),p=makePoster(m),seq=el('span','seq',String(i+1).padStart(2,'0')),mark=el('span','openmark');mark.append(icon('info'));p.append(seq,mark);let save=el('button','save');save.dataset.save=m.id;let on=saved.has(m.id);save.setAttribute('aria-pressed',String(on));save.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');save.append(icon(on?'check':'bookmark'));save.onclick=()=>toggleSave(m);let title=el('button','movietitle',m.title);title.onclick=()=>detail(m);c.append(p,save,title,el('div','meta',String(m.year)));return c}
+function detail(m){const source=sources[m.release-1];if(!source){toast('Источник недоступен');return}const url=new URL('./player.html',location.href);url.searchParams.set('source',source);url.searchParams.set('title',m.title);location.href=url.href}
+function card(m,i){let c=el('article','movie'),p=makePoster(m),seq=el('span','seq',String(i+1).padStart(2,'0')),mark=el('span','openmark');mark.append(icon('play'));p.append(seq,mark);let save=el('button','save');save.dataset.save=m.id;let on=saved.has(m.id);save.setAttribute('aria-pressed',String(on));save.setAttribute('aria-label',on?'Убрать из избранного':'В избранное');save.append(icon(on?'check':'bookmark'));save.onclick=()=>toggleSave(m);let title=el('button','movietitle',m.title);title.onclick=()=>detail(m);c.append(p,save,title,el('div','meta',String(m.year)));return c}
 function draw(){const q=$('query').value.trim().toLocaleLowerCase('ru'),out=$('list');out.replaceChildren();let total=0;for(let n=1;n<=6;n++){if(selected&&selected!==n)continue;const found=movies.filter(m=>m.phase===n&&m.title.toLocaleLowerCase('ru').includes(q)&&(!onlySaved||saved.has(m.id))).sort((a,b)=>$('sort').value==='story'?a.story-b.story:a.release-b.release);if(!found.length)continue;total+=found.length;let section=el('section','phase');section.id='phase-'+n;let head=el('div','sectionHead'),h=el('h2','',names[n]);h.append(el('span','small',found.length+' фильмов'));head.append(h);let grid=el('div','grid'+(selected||q||onlySaved?' expanded':''));found.forEach((m,i)=>grid.append(card(m,i)));if(!grid.classList.contains('expanded')){let tools=el('div','rowtools'),prev=el('button'),next=el('button');prev.setAttribute('aria-label','Предыдущие фильмы');next.setAttribute('aria-label','Следующие фильмы');prev.append(icon('chevron'));next.append(icon('chevron'));prev.onclick=()=>grid.scrollBy({left:-grid.clientWidth*.8,behavior:'smooth'});next.onclick=()=>grid.scrollBy({left:grid.clientWidth*.8,behavior:'smooth'});function sync(){prev.disabled=grid.scrollLeft<2;next.disabled=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-3}grid.addEventListener('scroll',sync,{passive:true});requestAnimationFrame(sync);tools.append(prev,next);head.append(tools)}section.append(head,grid);out.append(section)}$('count').textContent=total+' из '+movies.length;if(!total){let e=el('div','empty');e.append(icon(onlySaved?'bookmark':'search'),el('div','',onlySaved?'В избранном пока ничего нет':'Ничего не найдено'));out.append(e)}}
 function tab(n){selected=n;onlySaved=false;$('catalogTitle').firstChild.textContent='Фильмы Marvel ';$('savedNav').classList.remove('active');for(const [i,b] of [...$('tabs').children].entries())b.setAttribute('aria-pressed',String(i===n));draw()}
 for(let n=0;n<=6;n++){let b=el('button');if(!n)b.append(icon('grid'));b.append(el('span','',n?names[n]:'Все фильмы'));b.setAttribute('aria-pressed',String(n===0));b.onclick=()=>tab(n);$('tabs').append(b)}
-$('query').oninput=draw;$('sort').onchange=draw;$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+$('query').oninput=draw;$('sort').onchange=draw;
 $('savedNav').onclick=()=>{onlySaved=true;selected=0;$('query').value='';$('catalogTitle').firstChild.textContent='Избранное ';$('savedNav').classList.add('active');for(const b of $('tabs').children)b.setAttribute('aria-pressed','false');draw();$('catalog').scrollIntoView({behavior:'smooth'})};
 $('catalogNav').onclick=()=>tab(0);$('searchNav').onclick=()=>{$('catalog').scrollIntoView({behavior:'smooth'});$('query').focus({preventScroll:true})};
 $('featured').onclick=()=>detail(movies.find(m=>m.id===299534));$('heroSave').onclick=()=>toggleSave(movies.find(m=>m.id===299534));
@@ -288,7 +253,7 @@ function build(s){
  return {...s,points,side:pitch*.82};
 }
 const states=specs.map(build),total=seg*states.length;
-let time=0,last=null,visible=true,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let time=0,last=null,raf=0;let paused=false;try{paused=localStorage.getItem('kenfilm:logo-paused')==='1'}catch{}const motion=document.getElementById('motion');
 function render(){
  const t=((time%total)+total)%total,k=Math.min(states.length-1,Math.floor(t/seg)),local=t-k*seg;
  const A=states[k],B=states[(k+1)%states.length],u=clamp((local-hold)/move),v=smooth(u);
@@ -302,9 +267,11 @@ function render(){
   g.fillStyle=colors[band];g.fillRect(x-side/2,y-side/2,side,side);
  }
 }
-function tick(now){raf=0;if(!visible||document.hidden||reduce.matches){last=null;return}if(last===null)last=now;const dt=Math.max(0,Math.min(.075,(now-last)/1000));last=now;time=(time+dt)%total;render();raf=requestAnimationFrame(tick)}
-function resume(){if(!raf&&visible&&!document.hidden&&!reduce.matches){last=null;raf=requestAnimationFrame(tick)}}
+function tick(now){raf=0;if(document.hidden||paused){last=null;return}if(last===null)last=now;const dt=Math.max(0,Math.min(.075,(now-last)/1000));last=now;time=(time+dt)%total;render();raf=requestAnimationFrame(tick)}
+function resume(){if(!raf&&!document.hidden&&!paused){last=null;raf=requestAnimationFrame(tick)}}
 
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=null}else resume()});reduce.addEventListener?.('change',()=>{if(reduce.matches){cancelAnimationFrame(raf);raf=0;time=0;render()}else resume()});render();resume();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;last=null}else resume()});function syncMotion(){motion.setAttribute('aria-pressed',String(paused));motion.setAttribute('aria-label',paused?'Включить анимацию логотипа':'Приостановить анимацию логотипа');motion.querySelector('use').setAttribute('href','./icons.svg#'+(paused?'play':'pause'))}
+motion.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('kenfilm:logo-paused',paused?'1':'0')}catch{}syncMotion();if(paused){cancelAnimationFrame(raf);raf=0;last=null}else resume()});
+document.getElementById('theme').addEventListener('click',render);syncMotion();render();resume();
 })();
 </script></body></html>
